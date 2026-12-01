@@ -24,6 +24,7 @@ import {
     staves,
     thaumaturgeTome,
     tricksterAce,
+    viperFirmware,
     wandering,
     warshard,
 } from "data";
@@ -69,6 +70,7 @@ const BUILTINS_DAILIES: Daily[] = [
     staves, // Staves
     thaumaturgeTome, //Thaumaturge Tome
     tricksterAce, // Trickster Ace
+    viperFirmware, // Technomancer Viper
     wandering, // Animist Wandering Feats
     warshard, // Warshard Warrior Dedication
     createLoreSkillDaily(

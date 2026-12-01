@@ -19,5 +19,6 @@ export * from "./skill";
 export * from "./spellcasting";
 export * from "./thaumaturge-tome";
 export * from "./trickster-ace";
+export * from "./viper-firmware";
 export * from "./wandering";
 export * from "./warshard";

@@ -60,8 +60,8 @@ const staves = createDaily({
         );
     },
     prepare: (actor) => {
-        const data = getPreparedSpellcastingData(actor);
-        if (!data) return {};
+        const castingData = getPreparedSpellcastingData(actor);
+        if (!castingData) return {};
 
         const entries = actor.spellcasting.spellcastingFeatures;
         const preparedEntries: Record<string, FlexiblePreparedEntryGroup | PreparedEntryGroup> = {};
@@ -120,10 +120,10 @@ const staves = createDaily({
 
         return {
             entries,
-            maxCharges: data.maxCharges,
+            maxCharges: castingData.maxCharges,
             preparedEntries,
             runelordSin,
-            specialStatistic: data.specialStatistic,
+            specialStatistic: castingData.specialStatistic,
         };
     },
     rows: (actor, _items, custom) => {

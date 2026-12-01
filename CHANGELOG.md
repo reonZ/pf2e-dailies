@@ -1,3 +1,12 @@
+# 4.24.0
+
+- add `utils.createSpellGemSource` helper function
+- you can now pass a spell directly instead of a `uuid` to all spell consumable source related utils helpers
+- add `Blooded by the Dead` builtin daily
+- add technomancer `Viper Firmware` builtin daily:
+  - it looks into any spellcasting collection of `Arcana` tradition to pull the spells from
+  - there is currently no `Spell Chip` in the system, so the module looks for `Wand` instead (you can create a `Spell Gem` and change its category to `Wand` and uncheck the `Destroy on Use` option to make it something that the module will recognize)
+
 # 4.23.1
 
 - `Prepare a Staff`:

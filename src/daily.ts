@@ -149,7 +149,25 @@ type DailyRestOptions = {
     removeItem: (id: string) => void;
 };
 
-type DailyMessageGroupType = "languages" | "skills" | "resistances" | "feats" | "spells" | "scrolls";
+type DailyMessageGroupType =
+    | "apparition"
+    | "blade"
+    | "ceremonial"
+    | "familiar"
+    | "feats"
+    | "gems"
+    | "languages"
+    | "mindsmith"
+    | "memories"
+    | "resistances"
+    | "routine"
+    | "scrolls"
+    | "skills"
+    | "spells"
+    | "tactics"
+    | "tome"
+    | "wandering"
+    | "warshard";
 
 type DailyMessageOptions =
     | { uuid: string | ItemPF2e; label?: string; selected?: string; random?: boolean }

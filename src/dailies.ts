@@ -5,6 +5,7 @@ import {
     ancestralLongevity,
     animist,
     bladeAlly,
+    bloodedDead,
     ceremonialKnife,
     combatFlexibility,
     commanderTactics,
@@ -56,6 +57,7 @@ const BUILTINS_DAILIES: Daily[] = [
     ancestralLongevity, // Ancestral Longevity
     animist, // Animist
     bladeAlly, // Blessed Armament
+    bloodedDead, // Blooded by the Dead
     ceremonialKnife, // Ceremonial Knife
     combatFlexibility, // Combat Flexibility
     commanderTactics, // Commander Tactics

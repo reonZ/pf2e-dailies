@@ -2,6 +2,7 @@ export * from "./adaptive-talent";
 export * from "./ancestral-longevity";
 export * from "./animist";
 export * from "./blade-ally";
+export * from "./blooded-dead";
 export * from "./ceremonial-knife";
 export * from "./combat-flexibility";
 export * from "./commander-tactics";

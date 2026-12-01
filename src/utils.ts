@@ -184,6 +184,9 @@ const utils = {
 
         return source;
     },
+    createSpellGemSource: (options: CreateSpellConsumableSourceOptions): Promise<ConsumableSource> => {
+        return createSpellConsumableSource("spell-gem", options);
+    },
     createSpellScrollSource: (options: CreateSpellConsumableSourceOptions): Promise<ConsumableSource> => {
         return createSpellConsumableSource("scroll", options);
     },
@@ -351,20 +354,21 @@ const utils = {
 
 async function createSpellConsumableSource(
     type: SpellConsumableItemType,
-    { uuid, level, itemName, itemImg }: CreateSpellConsumableSourceOptions,
+    options: CreateSpellConsumableSourceOptions,
 ): Promise<ConsumableSource> {
-    const spell = await fromUuid<SpellPF2e>(uuid);
+    const spell = options.spell ? options.spell.clone() : await fromUuid<SpellPF2e>(options.uuid ?? "");
 
     if (!spell?.isOfType("spell")) {
+        const uuid = spell?.uuid ?? options.spell?.uuid ?? options.uuid;
         throw new Error(`An error occured while trying to create a spell scroll source with uuid: ${uuid}`);
     }
 
     return createConsumableFromSpell(spell, {
         type,
-        heightenedLevel: level,
+        heightenedLevel: options.level,
         temp: true,
-        itemName,
-        itemImg,
+        itemName: options.itemName,
+        itemImg: options.itemImg,
     });
 }
 
@@ -446,12 +450,16 @@ function getUuidFromInlineMatch(match: RegExpExecArray | RegExpMatchArray) {
     return match[1] === "Compendium" ? `Compendium.${match[2]}` : match[2];
 }
 
-type CreateSpellConsumableSourceOptions = {
-    uuid: string;
-    level?: number;
-    itemName?: string;
-    itemImg?: ImageFilePath;
-};
+type CreateSpellConsumableSourceOptions = RequireAtLeastOne<
+    {
+        itemImg?: ImageFilePath;
+        itemName?: string;
+        level?: OneToTen;
+        spell?: SpellPF2e | null;
+        uuid?: string;
+    },
+    "uuid" | "spell"
+>;
 
 type SimplifiableRuleValue = "half" | "level" | (string & {}) | (number & {});
 

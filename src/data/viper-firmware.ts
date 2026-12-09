@@ -1,5 +1,14 @@
 import { createDaily, DailyRowSelect, DailyRowSelectOptionValue } from "daily";
-import { CharacterPF2e, ConsumablePF2e, getItemSourceId, OneToTen, R, SYSTEM } from "foundry-helpers";
+import {
+    CharacterPF2e,
+    ConsumablePF2e,
+    getItemSourceId,
+    OneToTen,
+    R,
+    SpellcastingEntryPF2e,
+    SpellPF2e,
+    SYSTEM,
+} from "foundry-helpers";
 import { utils } from "utils";
 
 const viperFirmware = createDaily({
@@ -30,31 +39,40 @@ const viperFirmware = createDaily({
         return { maxRank, ranks };
     },
     rows: (actor, _items, { maxRank, ranks }) => {
-        const collections = actor.spellcasting.collections.filter(({ entry, size }) => {
-            if (size === 0 || (entry.tradition ?? "arcane") !== "arcane") return false;
-            if (entry.category === "prepared") return true;
-            if (entry.category !== "items") return false;
-            // for now we look for wand but ultimately, we will want to look for chip
-            return actor.items.get<ConsumablePF2e<CharacterPF2e>>(entry.id.slice(0, -8))?.category === "wand";
-        });
+        const prepared: { name: string; spells: SpellPF2e<CharacterPF2e>[] }[] = R.filter(
+            actor.spellcasting.regular,
+            (entry): entry is SpellcastingEntryPF2e<CharacterPF2e> & { spells: SpellPF2e<CharacterPF2e>[] } => {
+                return entry.isPrepared && entry.tradition === "arcane" && !!entry.spells?.size;
+            },
+        );
 
-        if (!collections.length) {
+        const chips: { name: string; spells: SpellPF2e<CharacterPF2e>[] }[] = R.pipe(
+            actor.itemTypes.consumable,
+            R.filter((item): item is ConsumablePF2e<CharacterPF2e> & { embeddedSpell: SpellPF2e<CharacterPF2e> } => {
+                return item.category === "wand" && item.traits.has("tech") && !!item.embeddedSpell;
+            }),
+            R.map((item) => {
+                return { name: item.name, spells: [item.embeddedSpell] };
+            }),
+        );
+
+        if (prepared.length + chips.length === 0) {
             return [];
         }
 
         const rowsData: RowsData = {};
 
-        for (const collection of collections) {
-            for (const spell of collection) {
+        for (const entry of [...prepared, ...chips]) {
+            for (const spell of entry.spells) {
                 const spellRank = spell.rank;
                 if (spellRank > maxRank || spell.isCantrip) continue;
 
                 for (let rank = spellRank; rank <= maxRank; rank++) {
                     const rowRank = (rowsData[rank] ??= { rank, groups: {} });
-                    const rowGroup = (rowRank.groups[collection.name] ??= []);
+                    const rowGroup = (rowRank.groups[entry.name] ??= []);
 
                     rowGroup.push({
-                        value: spell.id,
+                        value: spell.parentItem?.id ?? spell.id,
                         label: spell.name,
                     });
                 }
@@ -81,7 +99,8 @@ const viperFirmware = createDaily({
     },
     process: async ({ actor, addItem, custom: { maxRank, ranks }, messages, rows }) => {
         for (const { label, rank, slug } of R.values(ranks)) {
-            const spell = actor.items.get(rows[slug] ?? "");
+            const item = actor.items.get(rows[slug] ?? "");
+            const spell = item?.isOfType("consumable") ? item.embeddedSpell : item;
             if (!spell?.isOfType("spell")) continue;
 
             const source = await utils.createSpellGemSource({ level: rank, spell });

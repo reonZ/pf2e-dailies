@@ -1,3 +1,10 @@
+# 4.24.1
+
+- `Viper Firmware`:
+  - you must now add the `Tech` trait to your `wands` as spell chips normally have it as a trait
+  - fix spell chips spells not actually being prepared
+  - fix only looking for spell chips that have the `Arcana` tradition instead of any existing in the inventory
+
 # 4.24.0
 
 - add `utils.createSpellGemSource` helper function

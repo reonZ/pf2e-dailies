@@ -30,8 +30,10 @@
     "builtin": {
       "dailies": {
         "familiar": "Zdolności chowańca",
+        "servers": "Przygotuj serwer zaklęć",
         "staves": "Przygotuj Kostur",
         "thaumaturge-tome": "Tom Taumaturga",
+        "viper-firmware": "Oprogramowanie układowe Żmii",
         "wandering": "Atuty Wędrówki",
         "warshard": "Wojownik Wojennego Odłamka"
       }
@@ -97,6 +99,7 @@
         "familiar": "Zdolności chowańca",
         "animist": "Animistyczne projekcje"
       },
+      "lock": "Ten wpis został zarejestrowany przez moduł.",
       "pack": "Pakiet kompendium",
       "add": "Dodaj wpis",
       "delete": "Usuń wpis",
@@ -196,10 +199,12 @@
         "ceremonial": "Przeprowadzono rytuał, aby stworzyć nóż ceremonialny nasycony zaklęciem",
         "familiar": "Wybrano zdolności chowańca",
         "feats": "Nauczono się atutów",
+        "gems": "Utworzono tymczasowe klejnoty zaklęć",
         "languages": "Nauczono się czytać i mówić",
         "mindsmith": "Skupiono swój umysł na broni",
         "memories": "Przypomniałem sobie kilka cennych wspomnień",
         "resistances": "Uzyskano odporności",
+        "routine": "Skupiono się na porannych czynnościach",
         "scrolls": "Utworzono tymczasowe zwoje",
         "skills": "Wytrenowano się w następujących umiejętnościach",
         "spells": "Jest gotowy do użycia zaklęć",
@@ -248,13 +253,14 @@
     "staves": {
       "bond": "Przygotował swoją broń na ten dzień",
       "spontaneous": {
-        "title": "Użyj spontanicznego slotu",
-        "remaining": "pozostało",
-        "must": "Musisz zużyć spontaniczny slot rangi <strong>{rank}</strong> {higher} z {from}",
-        "would": "Czy chcesz wykorzystać spontaniczny slot na zaklęcie rangi <strong>{rank}</strong>{higher} z {from}?",
-        "one": "<strong>{entry}</strong>",
-        "multi": "dowolny z następujących wpisów dotyczących rzucania czarów",
         "higher": " lub wyższy",
+        "multi": "dowolny z następujących wpisów dotyczących rzucania czarów",
+        "must": "Musisz zużyć spontaniczny slot rangi <strong>{rank}</strong> {higher} z {from}",
+        "no": "Nie zużywaj",
+        "one": "<strong>{entry}</strong>",
+        "remaining": "pozostało",
+        "title": "Użyj spontanicznego slotu",
+        "would": "Czy chcesz wykorzystać spontaniczny slot na zaklęcie rangi <strong>{rank}</strong>{higher} z {from}?",
         "yes": "Zużyj"
       },
       "error": {
